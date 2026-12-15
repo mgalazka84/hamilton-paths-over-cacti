@@ -1,0 +1,10 @@
+Exhaustive rooted cycle inputs: 55980
+Random bounded cycle root tests: 21175
+Exhaustive rooted multipartite inputs: 42564
+Labelled bases, substitutions, start representatives, ordered pairs, feasible: 591 74983 371594 2411066 835552
+Random cotree instances, starts, ordered pairs: 450 3974 32126
+Random larger bases, starts, ordered pairs: 240 2405 22270
+Feasible bag sizes among 2,3,4,5 in the planar example: [2, 4]
+Nested cotree, large integers, bridge capacity and pentagon passed.
+Pair counts agree on all 74983 exhaustive and 690 random substitutions.
+All checks passed.
