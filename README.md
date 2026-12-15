@@ -4,17 +4,22 @@ Which vertices can be the other end of a Hamilton path if its start is fixed? Th
 
 ## Reproduce the results
 
-Use Python 3.10 or later. All three programs use only the standard library. The recorded run used CPython 3.12.16 and random seed `210702`. Run these commands in the repository root without the `-O` flag.
+Use Python 3.10 or later. The programs use only the standard library. The recorded run used CPython 3.12.16 and random seed `210702`. Run these commands in the repository root without the `-O` flag.
 
 ```sh
 python3 ends.py
 python3 check_figures.py
 python3 verify.py
+python3 check_states.py
+python3 check_width_two.py
 ```
 
 - [ends.py](ends.py) prints `[0, 2, 3]` for the pentagon in Figure 1. These numbers identify bags. The possible end in bag 0 is the other copy, *u*.
 - [check_figures.py](check_figures.py) checks Figures 1–4 by enumeration and verifies the tree decomposition in Proposition 7.1. Compare its four lines with [figures.txt](figures.txt).
 - [verify.py](verify.py) compares the algorithms with independent enumerations and subset dynamic programming. It should end with `All checks passed.` The complete expected output is in [verification.txt](verification.txt).
+
+- [check_states.py](check_states.py) reproduces the square calculation and the example with five distinct projections. It then measures the output of each concatenation with two nonidentity operands in the original cycle tests. See [states.txt](states.txt).
+- [check_width_two.py](check_width_two.py) searches all nonisomorphic 2-connected simple graphs of treewidth two with 3 through 8 vertices. This is the longest check and can take several minutes. See [width_two.txt](width_two.txt).
 
 | Part of the paper | Functions or checks |
 | --- | --- |
@@ -22,7 +27,9 @@ python3 verify.py
 | Theorem 1.1, unordered pairs | `compact_pairs`, `cograph_pairs` |
 | Theorem 1.2, attainable degrees at every root | `free_degrees` |
 | Sections 3 and 4, individual blocks | `cycle_windows`, `multipartite_windows` |
-| Proposition 7.1, planar example | `gap` in both verification scripts |
+| Lemma 3.2 and the following examples | `check_states.py` |
+| The question after Proposition 7.1 | `check_width_two.py` |
+| Proposition 7.1, planar example | `gap` in `verify.py` and `check_figures.py` |
 
 ## Inputs
 
@@ -66,3 +73,17 @@ The low-level `free_degrees` routine implements Theorem 1.2. Its input and outpu
 - Check the planar example of Proposition 7.1, a nested cotree regression, edge bounds, and bag sizes near 10^80.
 
 The comparison covers 74,983 exhaustively generated substitutions and 690 randomized instances. These checks test the code. The mathematical proofs in the paper are independent of the computations.
+
+## Counting segment states
+
+Each state consists of two parities, a waiver count and six tight bounds. For each of the two initial parities there is at most one state without a waiver and at most five with one waiver. A description therefore has at most 12 states. The bound of 144 counts pairs tested by a direct concatenation, of which at most 22 pass the parity and waiver filters.
+
+For the measured counts, an empty state set is still a description. A missing operand (the identity represented by None) is excluded. We count the full prefix and suffix built by the implementation even when the final description is unused. The maxima for output size, pairs tested and compatible pairs apply to separate calls.
+
+## Width-two search
+
+Starting from a triangle, subdivide an edge and optionally retain the original edge. Canonicalize over all orders within invariant classes defined by degree and neighbour degrees. This enumerates the required graphs because a degree-two vertex in any such graph of order at least four can be suppressed, merging any parallel pair.
+
+For each choice of root, enumerate edge multiplicities with every other degree bounded by four. A reverse breadth-first order ensures that each vertex except the root has a later neighbour. When processing its last edge to a later vertex, discard a branch if an entire component would thereby lose its last contact with unprocessed vertices.
+
+For every exact degree tuple, store a bit mask of possible root degrees. Extend each coordinate from the four singleton degree sets to the six nonempty parity intervals in [1,4] by taking unions for {1,3} and {2,4}. In this way all 532,472,508 assignments are checked, including the infeasible ones. No interval property is assumed during enumeration. The search gives finite evidence only.

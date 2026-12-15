@@ -1,4 +1,4 @@
 Figure 1. Ends from s are u, 2 and 3. All five degree sets agree.
 Figure 2. Both candidates give degree 3. Only the last is connected.
 Figure 3. Contributions {2,4} and {1} give {3,5}. Degree 3 forces x_ab = 1.
-Figure 4. F_p = {2,6}. The degree-six drawing and width-three decomposition agree.
+Figure 4. F_p = {2,6} with connectivity and {0,2,4,6,8} without. The degree-six drawing and width-three decomposition agree.

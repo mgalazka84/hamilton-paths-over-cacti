@@ -1,0 +1,8 @@
+n=3: graphs=1, inputs=108, feasible=108
+n=4: graphs=2, inputs=1728, feasible=1638
+n=5: graphs=5, inputs=32400, feasible=27666
+n=6: graphs=15, inputs=699840, feasible=551316
+n=7: graphs=51, inputs=16656192, feasible=11938862
+n=8: graphs=230, inputs=515082240, feasible=338916342
+Graphs, noncycles, rooted interval assignments, feasible: 304 298 532472508 351435932
+No gap found.

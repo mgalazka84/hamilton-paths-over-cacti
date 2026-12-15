@@ -1,0 +1,11 @@
+Length 1, waivers 0: [(1, 2, -1, 0, -2, -1)]
+Length 1, waivers 1: [(0, 2, -2, 0, -2, -1)]
+Length 2, waivers 0: [(1, 1, 0, 1, -1, 0)]
+Length 2, waivers 1: [(0, 1, 0, 1, -1, 1), (1, 2, 0, 2, -1, 1)]
+Five projections, removing the common pair (2, 2): [[(0, 2)], [(4, 2)], [], [(2, 0)], [(2, 4)]]
+Exhaustive rooted cycle inputs: 55980
+Random bounded cycle root tests: 21175
+Nonidentity concatenations: 971705
+Output size and frequency: [(0, 271807), (1, 139214), (2, 170444), (3, 67146), (4, 93445), (5, 97956), (6, 84340), (7, 41822), (8, 5531)]
+Largest class for zero and one waiver: [1, 5]
+Maxima of tested and compatible pairs per call: 49 12

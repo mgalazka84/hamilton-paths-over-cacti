@@ -68,18 +68,28 @@ def two_blocks():
 
 
 def gap():
-    # A doubled edge away from p would be a separate component.
+    # Enumerate multiplicities away from p. Every such edge has
+    # multiplicity at most two. The remaining degrees force the edges at p.
     edges = list(pairwise(range(10))) + [(1, 5), (4, 8)]
     neighbours = {0, 3, 6, 9}
     p = 10
     answers = set()
-    for bits in product(range(2), repeat=len(edges)):
-        path_edges = [e for e, x in zip(edges, bits) if x]
-        need = [2 - sum(i in e for e in path_edges) for i in range(10)]
+    relaxed = set()
+    for weights in product(range(3), repeat=len(edges)):
+        need = [2]*10
+        path_edges = []
+        for (u, v), w in zip(edges, weights):
+            if w:
+                need[u] -= w
+                need[v] -= w
+                path_edges.append((u, v))
         if min(need) < 0 or any(d and i not in neighbours for i, d in enumerate(need)):
             continue
+        relaxed.add(sum(need))
         if connected(range(11), path_edges + [(p, i) for i, d in enumerate(need) if d]):
+            assert max(weights) <= 1
             answers.add((sum(need), tuple(need), frozenset(path_edges)))
+    assert relaxed == {0, 2, 4, 6, 8}
     assert {d for d, _, _ in answers} == {2, 6}
     drawn = tuple(2 if i in (0, 9) else int(i in (3, 6)) for i in range(10))
     path = (3, 2, 1, 5, 4, 8, 7, 6)
@@ -93,7 +103,7 @@ def gap():
     for vertex in range(11):
         nodes = {i for i, bag in enumerate(clusters) if vertex in bag}
         assert nodes and connected(nodes, [e for e in tree if set(e) <= nodes])
-    print('Figure 4. F_p = {2,6}. The degree-six drawing and width-three decomposition agree.')
+    print('Figure 4. F_p = {2,6} with connectivity and {0,2,4,6,8} without. The degree-six drawing and width-three decomposition agree.')
 
 
 if __name__ == '__main__':
